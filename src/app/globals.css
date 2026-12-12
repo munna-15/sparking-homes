@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0d2b33;
+  --color-teal: #0b7f8b;
+  --color-teal-dark: #08616b;
+  --color-deep: #052b31;
+  --color-aqua: #e4f5f5;
+  --color-line: #d6e7e8;
+  --color-muted: #4b6670;
+  --color-sun: #ffc83d;
+  --color-lagoon: #19a7b5;
+  --color-foam: #f3fbfb;
+  --color-mist: #c9e9ea;
+  --color-photo: #cfe7e9;
+  --color-photo-ink: #3f6f76;
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1160px;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding-inline: 1.9rem;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+  cursor: pointer;
+}
+
+@utility h2-title {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  @media (min-width: 640px) {
+    font-size: 2.5rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-white font-sans text-[17px] text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+
+/* ---------- Water and washing effects ---------- */
+
+/* Diagonal wave divider. Sits on the top edge of a section, in that section's colour. */
+.wave {
+  --wh: clamp(60px, 8.5vw, 130px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: var(--wh);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.wave-stack {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: calc(var(--wh) * 0.12);
+  height: calc(var(--wh) * 3);
+  transform: rotate(-1.8deg);
+  transform-origin: 50% 0;
+}
+.wave[data-dir="right"] .wave-stack {
+  transform: rotate(1.8deg);
+}
+.wave-layer,
+.wave-solid {
+  position: absolute;
+  left: 0;
+  background: currentColor;
+}
+.wave-solid {
+  right: 0;
+  top: calc(var(--wh) * 0.7 - 1px);
+  bottom: 0;
+}
+.wave-layer {
+  top: 0;
+  height: calc(var(--wh) * 0.7);
+  display: block;
+  background: none;
+  will-change: transform;
+}
+.wave-layer path {
+  fill: currentColor;
+}
+.wave-a {
+  width: 3600px;
+  color: color-mix(in srgb, var(--wave) 40%, #19a7b5);
+  opacity: 0.5;
+  transform: translate3d(calc(var(--xa, 0) * -1px), 0, 0);
+}
+.wave-b {
+  width: 5200px;
+  color: color-mix(in srgb, var(--wave) 62%, #19a7b5);
+  opacity: 0.7;
+  animation: wave-drift 28s linear infinite;
+}
+.wave-c {
+  width: 4400px;
+  color: var(--wave);
+  transform: translate3d(calc(var(--xc, 0) * -1px), 0, 0);
+}
+@keyframes wave-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-1300px, 0, 0); }
+}
+
+/* Bubbles rising through a section */
+.bubble {
+  position: absolute;
+  bottom: -80px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.75) 0 9%, rgba(255, 255, 255, 0.14) 10% 60%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  animation: bubble-rise var(--d, 14s) linear var(--dl, 0s) infinite;
+  pointer-events: none;
+}
+@keyframes bubble-rise {
+  0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  8% { opacity: 0.9; }
+  50% { transform: translate3d(var(--sway, 22px), -45vh, 0) scale(1); }
+  92% { opacity: 0.7; }
+  100% { transform: translate3d(calc(var(--sway, 22px) * -0.6), -95vh, 0) scale(1.08); opacity: 0; }
+}
+
+/* Soap sparkle */
+.glint {
+  animation: glint 3.6s ease-in-out var(--dl, 0s) infinite;
+}
+@keyframes glint {
+  0%, 100% { opacity: 0.15; transform: scale(0.6) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+/* Wash-in on scroll: rises up out of a soft blur */
+.wash,
+.wipe {
+  --wd: 0ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wash {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+    filter: blur(8px);
+    transition: opacity 0.8s ease var(--wd), transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--wd), filter 0.8s ease var(--wd);
+  }
+  .wash.is-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  /* Squeegee wipe: a diagonal edge sweeps across and reveals the photo */
+  .wipe {
+    clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%);
+    transition: clip-path 1.15s cubic-bezier(0.65, 0.05, 0.25, 1) var(--wd);
+  }
+  .wipe.is-in {
+    clip-path: polygon(0 0, 125% 0, 105% 100%, 0 100%);
+  }
+  /* A foam streak glides over cards when they land */
+  .streak {
+    position: relative;
+    overflow: hidden;
+  }
+  .streak::after {
+    content: "";
+    position: absolute;
+    inset: -20% auto -20% -60%;
+    width: 40%;
+    transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .is-in.streak::after,
+  .is-in .streak::after {
+    animation: streak 1.4s ease-out var(--wd) 1;
+  }
+}
+@keyframes streak {
+  0% { left: -60%; opacity: 0; }
+  20% { opacity: 1; }
+  100% { left: 130%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-layer { animation: none !important; }
+  .bubble, .glint { animation: none !important; opacity: 0.35; }
+}
+
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -75%;
+  width: 50%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.7s ease;
+}
+.sheen:hover::after {
+  left: 130%;
+}
+
+/* Dark layer over the hero video. Strength comes from `hero.overlay` in src/config/site.ts. */
+.hero-overlay {
+  background: rgba(0, 0, 0, var(--ov, 0.4));
+}
+@media (min-width: 1024px) {
+  .hero-overlay {
+    background: linear-gradient(to right, rgba(0, 0, 0, calc(var(--ov, 0.4) * 1.6)), rgba(0, 0, 0, var(--ov, 0.4)) 55%, rgba(0, 0, 0, calc(var(--ov, 0.4) * 0.4)));
+  }
+}
