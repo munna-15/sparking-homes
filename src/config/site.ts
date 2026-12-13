@@ -74,14 +74,19 @@ export const site = {
     { label: "About", href: "#about" },
     { label: "Add-ons", href: "#addons" },
     ...(SHOW_PRICING ? [{ label: "Pricing", href: "#pricing" }] : []),
-    { label: "Reviews", href: "#reviews" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Upscale Homes", href: "#showcase" },
+    // { label: "Reviews", href: "#reviews" },
+    // { label: "FAQ", href: "#faq" },
   ],
   /** Text on the main buttons. */
   cta: {
-    quote: "Get a Free Quote",
+    /** Main booking button (hero, menu, mobile bar). Opens the online booking window. */
+    book: "Book Online Now",
+    /** Small line under the hero button. */
+    bookSub: "Instant booking confirmation sent straight to Crystal",
+    /** Short label for the sticky mobile bar. */
+    bookShort: "Book Online",
     callPrefix: "Call or Text",
-    menuQuote: "Free quote",
   },
 
   /* -------------------------- Turn sections on or off -------------------------- */
@@ -94,6 +99,7 @@ export const site = {
     pricing: SHOW_PRICING,
     included: true,
     beforeAfter: true,
+    showcase: true,
     reviews: true,
     howItWorks: true,
     faq: true,
@@ -269,18 +275,18 @@ export const site = {
       {
         title: "Kitchen",
         items: [
-          "Hob and oven front",
-          "Sink and taps",
-          "Worktops and cabinet fronts",
+          "Stove & Cooktop and oven front",
+          "Sink and faucet",
+          "Countertops and cabinet fronts",
           "Floors vacuumed and mopped",
         ],
       },
       {
         title: "Bathrooms",
         items: [
-          "Toilet, shower and bath",
+          "Toilet, shower and tub",
           "Tiles and mirrors",
-          "Sinks and taps",
+          "Sinks and faucets",
           "Floors mopped",
         ],
       },
@@ -288,7 +294,7 @@ export const site = {
         title: "Living areas",
         items: [
           "Dusting all surfaces",
-          "Skirting and door frames",
+          "Baseboards and door frames",
           "Vacuuming and mopping",
           "Cushions tidied",
         ],
@@ -380,11 +386,41 @@ export const site = {
     after: "/images/after.png" as string | undefined,
   },
 
+  /* ------------------------- Upscale homes showcase ------------------------- */
+  /** Photos are 4:3. Leave `image` out (or the file missing) and a labelled placeholder is shown. Add or remove cards freely (3 or 4 looks best). */
+  showcase: {
+    eyebrow: "Our work",
+    heading: "Upscale Homes & Vacation Rentals",
+    intro:
+      "Showcasing spotless results in luxury residences and lakefront cottages across West Michigan.",
+    sampleBadge: "Sample",
+    note: "Sample showcase: ready for your real project photos.",
+    items: [
+      {
+        title: "Lakefront Cottage Turnover",
+        place: "Saugatuck, MI",
+        image: "/images/showcase-lakefront.jpg",
+      },
+      {
+        title: "Luxury Kitchen & Marble Countertops",
+        place: "Holland, MI",
+        image: "/images/showcase-kitchen.jpg",
+      },
+      {
+        title: "Master Suite & Spa Bath Detail",
+        place: "Grand Haven, MI",
+        image: "/images/showcase-suite.jpg",
+      },
+    ] as { title: string; place: string; image?: string }[],
+  },
+
   /* ---------------------------------- Reviews ---------------------------------- */
   /** `place` is optional. */
   reviews: {
-    eyebrow: "Reviews",
-    heading: "What our customers say",
+    eyebrow: "Curated Client Feedback",
+    heading: "Featured 5-Star Reviews",
+    intro:
+      "Handpicked feedback from homeowners and VRBO hosts across West Michigan.",
     items: [
       {
         text: "Crystal did an incredible job, she was punctual and thorough and our home has never been cleaner since we moved into it.",
@@ -475,6 +511,36 @@ export const site = {
       "Vacation rental (VRBO)",
       "Office or commercial",
     ],
+    /** "Home details" fields, shown in the full quote form and in the booking window. */
+    homeDetails: {
+      heading: "Home details",
+      choose: "Select",
+      bedrooms: {
+        label: "Bedrooms",
+        options: ["Studio / 1 Bed", "2 Beds", "3 Beds", "4 Beds", "5+ Beds"],
+      },
+      bathrooms: {
+        label: "Bathrooms",
+        options: ["1 Bath", "2 Baths", "3 Baths", "4+ Baths"],
+      },
+      sqft: {
+        label: "Approx. square footage",
+        options: [
+          "Under 1,000 sq ft",
+          "1,000 – 2,000 sq ft",
+          "2,000 – 3,000 sq ft",
+          "3,000+ sq ft",
+        ],
+      },
+      pets: {
+        label: "Pets in home?",
+        options: ["No Pets", "Dogs", "Cats", "Multiple Pets"],
+      },
+      condition: {
+        label: "Current condition / level",
+        options: ["Well-maintained", "Needs extra attention", "Heavy deep clean"],
+      },
+    },
     notesLabel: "Anything Crystal should know? (optional)",
     notesPlaceholder: "Pets, access, areas that matter most",
     submit: "Send my request",
@@ -482,6 +548,32 @@ export const site = {
     successText: "Crystal has your request and will be in touch soon.",
     sendAnother: "Send another request",
     networkError: "Network problem. Please try again or call Crystal.",
+  },
+
+  /* ------------------------- Online booking window ------------------------- */
+  booking: {
+    eyebrow: "Book online",
+    title: "Book your clean",
+    sub: "Choose a day and time. Crystal gets a text alert and confirms with you.",
+    dateLabel: "Preferred date",
+    timeLabel: "Preferred time slot",
+    timeSlots: ["Morning 8 AM – 12 PM", "Afternoon 12 PM – 5 PM"],
+    submit: "Send booking request",
+    successTitle: "Booking request sent!",
+    successText:
+      "Crystal has received a text alert on (616) 990-6340 and will confirm shortly.",
+    /** Shown instead when text alerts are NOT connected yet (only if demoMode is false). */
+    successTextNoSms: "Crystal has your booking request and will confirm shortly.",
+    /**
+     * DEMO SWITCH. true: the confirmation always says Crystal received a text alert (good for showing the client).
+     * false (use when live): it says so only when the text message really went out (Twilio set up in .env.local).
+     */
+    demoMode: true,
+    /** Crystal's existing Square booking page. Remove the line to hide the link. */
+    squareUrl: "https://sparkling-homes-llc.square.site" as string | undefined,
+    squareLabel: "Prefer Square? Book on Crystal's Square page",
+    close: "Close",
+    another: "Book another time",
   },
 
   /* ---------------------------------- Footer ---------------------------------- */

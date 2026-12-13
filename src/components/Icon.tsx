@@ -15,6 +15,8 @@ const paths = {
   clipboard: "M9 4h6v3H9zM7 5.5H5v15h14v-15h-2M8.5 13l2.5 2.5 4.5-5",
   pause: "M8 5v14M16 5v14",
   play: "M7 4.5v15l12-7.5z",
+  pin: "M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10zM12 11.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z",
+  bolt: "M13 3L5 14h6l-1 7 8-11h-6z",
 } as const;
 
 export type IconName = keyof typeof paths;

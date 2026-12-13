@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { site } from "@/config/site";
+import { HomeDetailsFields, inputCls, labelCls } from "./HomeDetails";
 
 const { form: copy } = site;
 const serviceOptions = [...site.services.items.map((s) => s.title), ...copy.extraServiceOptions];
@@ -9,8 +10,6 @@ const serviceOptions = [...site.services.items.map((s) => s.title), ...copy.extr
 type Status = "idle" | "sending" | "done" | "error";
 type Errors = Partial<Record<"name" | "phone" | "email" | "service", string>>;
 
-const inputCls = "min-h-[3.1rem] w-full rounded-[10px] border-[1.5px] border-[#b7d2d5] bg-white px-3.5 text-ink focus:border-teal";
-const labelCls = "mb-1.5 block text-[15px] font-bold";
 
 export function LeadForm({ variant }: { variant: "hero" | "book" }) {
   const uid = useId();
@@ -24,12 +23,19 @@ export function LeadForm({ variant }: { variant: "hero" | "book" }) {
     const form = event.currentTarget;
     const raw = Object.fromEntries(new FormData(form)) as Record<string, string>;
     const payload = {
+      kind: "quote",
       name: raw.name,
       phone: raw.phone,
       email: raw.email ?? "",
       service: raw.service,
+      property: raw.property ?? "",
+      bedrooms: raw.bedrooms ?? "",
+      bathrooms: raw.bathrooms ?? "",
+      sqft: raw.sqft ?? "",
+      pets: raw.pets ?? "",
+      condition: raw.condition ?? "",
       website: raw.website ?? "",
-      message: [raw.property ? `${copy.propertyLabel}: ${raw.property}.` : "", raw.notes ?? ""].filter(Boolean).join(" "),
+      message: raw.notes ?? "",
     };
     setStatus("sending");
     setErrors({});
@@ -115,6 +121,7 @@ export function LeadForm({ variant }: { variant: "hero" | "book" }) {
             </div>
           )}
         </div>
+        {full && <HomeDetailsFields uid={uid} />}
         {full && (
           <div>
             <label htmlFor={`${uid}-notes`} className={labelCls}>{copy.notesLabel}</label>

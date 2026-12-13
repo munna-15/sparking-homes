@@ -367,6 +367,58 @@ export function Included() {
   );
 }
 
+/** Upscale homes and vacation rentals gallery. Photos are placeholders until the real ones are added in site.ts. */
+export function Showcase() {
+  const { showcase } = site;
+  if (!site.sections.showcase) return null;
+  const n = showcase.items.length;
+  const cols =
+    n === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : n === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
+  return (
+    <section id="showcase" className="relative bg-white pb-16 pt-8 lg:pb-28">
+      <Wave tone="white" dir="right" />
+      <div className="wrap">
+        <Heading eyebrow={showcase.eyebrow} center>
+          {showcase.heading}
+        </Heading>
+        <Wash>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted">
+            {showcase.intro}
+          </p>
+        </Wash>
+        <div className={`mt-12 grid gap-6 ${cols}`}>
+          {showcase.items.map((s, i) => (
+            <Wash key={s.title} delay={(i % 3) * 100}>
+              <figure className="group relative overflow-hidden rounded-2xl border border-line bg-white shadow-[0_16px_36px_-26px_rgba(8,97,107,0.5)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_56px_-26px_rgba(8,97,107,0.6)]">
+                <Photo
+                  src={s.image}
+                  alt={`${s.title}, ${s.place}`}
+                  label={`Photo: ${s.title.toLowerCase()}`}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="aspect-[4/5]"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-teal shadow">
+                  {showcase.sampleBadge}
+                </span>
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 via-deep/60 to-transparent px-5 pb-5 pt-16 text-white">
+                  <h3 className="text-xl font-extrabold leading-snug">{s.title}</h3>
+                  <p className="mt-1 flex items-center gap-1.5 text-[15px] font-bold text-[#dff2f3]">
+                    <Icon name="pin" className="h-4 w-4 text-sun" strokeWidth={2.2} />
+                    {s.place}
+                  </p>
+                </figcaption>
+              </figure>
+            </Wash>
+          ))}
+        </div>
+        {showcase.note && (
+          <p className="mt-8 text-center text-[15px] text-muted">{showcase.note}</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export function Reviews() {
   const { reviews } = site;
   if (!site.sections.reviews) return null;
@@ -377,6 +429,13 @@ export function Reviews() {
         <Heading eyebrow={reviews.eyebrow} center>
           {reviews.heading}
         </Heading>
+        {reviews.intro && (
+          <Wash>
+            <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted">
+              {reviews.intro}
+            </p>
+          </Wash>
+        )}
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {reviews.items.map((r, i) => (
             <Wash key={r.name} delay={i * 110}>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/config/site";
+import { BookButton } from "./BookingModal";
 import { Icon } from "./Icon";
 
 export function Header() {
@@ -52,7 +53,9 @@ export function Header() {
             <Icon name="phone" className="h-5 w-5" />
             {site.phone}
           </a>
-          <a href="#book" className="btn hidden min-h-12 bg-teal px-6 text-white hover:bg-teal-dark lg:inline-flex">{site.cta.menuQuote}</a>
+          <BookButton className="btn hidden min-h-12 bg-teal px-6 text-white hover:bg-teal-dark lg:inline-flex">
+            <span title={site.cta.bookSub}>{site.cta.book}</span>
+          </BookButton>
           <button
             type="button"
             className="grid h-11 w-11 place-items-center rounded-[10px] border-[1.5px] border-[#b7d2d5] lg:hidden"
@@ -78,7 +81,8 @@ export function Header() {
               {item.label}
             </a>
           ))}
-          <a href="#book" onClick={() => setOpen(false)} className="btn mt-4 w-full bg-teal text-white">{site.cta.menuQuote}</a>
+          <BookButton onClick={() => setOpen(false)} className="btn mt-4 w-full bg-teal text-white">{site.cta.book}</BookButton>
+          <p className="mt-2 text-center text-sm font-semibold text-muted">{site.cta.bookSub}</p>
           <a href={`tel:${site.phoneHref}`} className="btn mt-2.5 w-full border-2 border-teal text-teal">Call {site.phone}</a>
         </nav>
       )}
